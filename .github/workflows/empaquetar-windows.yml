@@ -1,0 +1,24 @@
+name: Empaquetar para Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generar y probar el ejecutable
+        shell: pwsh
+        run: ./scripts/build_windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GuardianesDelCantero-Windows
+          path: dist/GuardianesDelCantero-Windows.zip
+          if-no-files-found: error

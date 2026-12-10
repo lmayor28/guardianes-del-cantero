@@ -1,5 +1,7 @@
 from dataclasses import dataclass, field
 from enum import Enum, auto
+import os
+import sys
 
 import pygame
 
@@ -234,5 +236,26 @@ def main() -> None:
     pygame.quit()
 
 
+def probar_arranque() -> None:
+    os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
+    os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+    pygame.init()
+    try:
+        pantalla = pygame.display.set_mode((ANCHO, ALTO))
+        vista = PantallaHuerta(pantalla)
+        vista.evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_s))
+        vista.evento(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+        vista.actualizar(1 / 60)
+        vista.dibujar()
+        pygame.display.flip()
+        if vista.huerta.dia != 2 or not vista.huerta.parcelas[0].sembrada:
+            raise RuntimeError("La prueba de arranque no pudo sembrar y avanzar el día.")
+    finally:
+        pygame.quit()
+
+
 if __name__ == "__main__":
-    main()
+    if "--smoke-test" in sys.argv:
+        probar_arranque()
+    else:
+        main()

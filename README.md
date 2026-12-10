@@ -15,6 +15,11 @@ python src/huerta.py
 - S siembra, A riega, F coloca el refugio y C cosecha.
 - Enter avanza un día, R reinicia y Esc cierra el juego.
 
+## Compilar en Windows
+
+Con Python 3.12 instalado, ejecutar `./scripts/build_windows.ps1` en PowerShell.
+El script prueba el arranque del ejecutable antes de generar `dist/GuardianesDelCantero-Windows.zip`.
+
 ## Archivos del proyecto
 
 - `src/` contiene el código Python.
