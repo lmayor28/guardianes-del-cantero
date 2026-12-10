@@ -68,6 +68,8 @@ class Huerta:
             return "Ya instalaste el refugio disponible."
         self.parcelas[indice].refugio = True
         self.refugios -= 1
+        if self.retirar_plaga_sin_objetivo():
+            return "El refugio protege la parcela. La plaga se retira."
         return "El refugio protege esta parcela y las dos contiguas."
 
     def cosechar(self, indice: int) -> str:
@@ -75,6 +77,7 @@ class Huerta:
         if parcela.crecimiento < 100 or parcela.cosechada:
             return "Esperá hasta que la planta esté lista."
         parcela.cosechada = True
+        self.retirar_plaga_sin_objetivo()
         return "¡Cosecha completa!" if self.cosechas == len(self.parcelas) else "Cosechaste una planta."
 
     def actuar(self, accion: str, indice: int) -> str:
@@ -95,10 +98,15 @@ class Huerta:
         self.acciones -= 1
         return ejecutar(indice)
 
-    def actualizar_plaga(self) -> None:
+    def retirar_plaga_sin_objetivo(self) -> bool:
         if self.objetivo is not None and not self.objetivo_valido(self.objetivo):
             self.objetivo = None
             self.estado = EstadoPlaga.RETIRARSE
+            return True
+        return False
+
+    def actualizar_plaga(self) -> None:
+        if self.retirar_plaga_sin_objetivo():
             return
         if self.estado is EstadoPlaga.RETIRARSE:
             self.estado = EstadoPlaga.EXPLORAR
@@ -159,6 +167,8 @@ class PantallaHuerta:
             self.mensaje = self.huerta.avanzar_dia()
         elif evento.key == pygame.K_r:
             self.huerta = Huerta()
+            self.seleccion = 0
+            self.indicador = float(self.tarjetas[0].centerx)
             self.mensaje = "Comenzó una partida nueva."
 
     def actualizar(self, dt: float) -> None:
