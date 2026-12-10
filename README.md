@@ -1,1 +1,9 @@
-# guardianes-del-cantero
+# Guardianes del Cantero
+
+Simulador educativo para el CFP 403. Una aprendiz organiza un cantero escolar y busca cosechar tres plantas a partir de decisiones sobre riego y refugios para insectos benéficos.
+
+El [documento de diseño](docs/Guardianes_del_Cantero_GDD.pdf) describe el ciclo de juego y las preguntas para la coordinación.
+
+- `src/` contiene el código Python.
+- `assets/sprites/` y `assets/audio/` guardan los recursos del juego.
+- `docs/` contiene el documento de diseño.
